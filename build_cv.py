@@ -148,6 +148,10 @@ def page(d):
 # La barra lateral va primero en el HTML (y se coloca a la derecha por la rejilla):
 # así el texto del PDF empieza por el nombre y el contacto, que es lo que lee un ATS.
 
+# El enlace a YouTube se enciende aquí (YOUTUBE = True) cuando el canal tenga vídeos.
+YOUTUBE = False
+_YT = [('youtube', '<a href="https://www.youtube.com/@epifaneiadev">youtube.com/@epifaneiadev</a>')] if YOUTUBE else []
+
 # ---------- contenido (variante AI Engineer) ----------
 ES = {'lang': 'es',
  'tagline': 'AI Engineer',
@@ -157,15 +161,15 @@ ES = {'lang': 'es',
              ('mail', 'danielmartin@epifaneia.dev'),
              ('globe', '<a href="https://epifaneia.dev">epifaneia.dev</a>'),
              ('github', '<a href="https://github.com/epifaneia">github.com/epifaneia</a>'),
-             ('linkedin', '<a href="https://www.linkedin.com/in/epifaneia/">linkedin.com/in/epifaneia</a>'),
-             ('youtube', '<a href="https://www.youtube.com/@epifaneiadev">youtube.com/@epifaneiadev</a>')],
+             ('linkedin', '<a href="https://www.linkedin.com/in/epifaneia/">linkedin.com/in/epifaneia</a>')] + _YT,
  'avail': 'Disponibilidad inmediata',
  't_langs': 'Idiomas',
  'langs': [('Español', 'nativo'), ('Inglés', 'C1 · seis años de trabajo')],
  't_skills': 'Competencias',
  'skills': [('IA aplicada',
              'Pipelines de LLM con salida estructurada, enum dinámico y verificación determinista. Modelos '
-             'en local (Ollama, Qwen 7B/14B) y en nube (Gemini) bajo el mismo contrato. '
+             'en local (Ollama, Qwen 7B/14B) y en la nube bajo el mismo contrato. Búsqueda en '
+             'documentos (RAG): embeddings, pgvector y BM25. '
              'Calibración y medida contra ground truth.'),
             ('Machine learning y datos',
              'Redes convolucionales con TensorFlow/Keras: preparación y balanceo de datos, partición '
@@ -186,9 +190,7 @@ ES = {'lang': 'es',
             'pipelines de IA que corren sobre datos reales, con cifras medidas, limitaciones escritas y '
             'código público. Trabajo con una fórmula de cinco pasos en la que solo el cuarto es sitio para un '
             'modelo; sirve, sobre todo, para saber si hace falta IA: si ese paso lo resuelve una regla, no hay '
-            'modelo, y el resultado es más barato y auditable. He '
-            'trabajado con un proveedor de automoción Tier 1, donde manda la regulación y un error '
-            'silencioso sale caro.',
+            'modelo, y el resultado es más barato y auditable.',
  't_projects': 'Proyectos públicos',
  'projects': [('CTSM',
                'epifaneia/ctsm',
@@ -203,42 +205,50 @@ ES = {'lang': 'es',
                'epifaneia/ordena',
                '2026',
                'Los pedidos como llegan de verdad (un correo a medias, una nota de voz de WhatsApp) entran en '
-               'Business Central como pedido de venta sin registrar. Un modelo en local solo interpreta el '
-               'mensaje; cliente, artículos y fechas los resuelve el código contra los maestros del ERP, lo '
-               'dudoso queda marcado y una persona valida. <span class="n">De punta a punta contra Business '
-               'Central (datos de demostración CRONUS) · sin duplicados al reprocesar.</span>'),
+               'Business Central como pedido sin registrar. Un modelo en local interpreta el mensaje; el código '
+               'resuelve cliente, artículos y fechas, marca lo dudoso y una persona valida. <span class="n">'
+               'Probado de punta a punta con datos de demostración · sin duplicados al reprocesar.</span>'),
               ('Neuralib',
                'epifaneia/neuralib',
                '2023 · 2026',
-               'Mi biblioteca Django del bootcamp, rescatada: 300 libros de dominio público y un bibliotecario '
-               'que lee el catálogo entero en una llamada y solo recomienda de él, citando la frase del resumen '
-               'que lo respalda; el código comprueba que la cita existe. En línea en Render. <span class="n">'
-               'Libro esperado en 48 de 50 preguntas · 72 tests en CI.</span>'),
+               'Mi biblioteca Django del bootcamp, rescatada: 300 libros y un bibliotecario de IA que solo '
+               'recomienda de ellos; el código comprueba sus citas. Monté una búsqueda por significado (RAG, con '
+               'pgvector) y la comparé con darle al modelo el catálogo entero: elegí lo segundo, una llamada en '
+               'vez de tres. <span class="n">50/50 con RAG, 48/50 con el catálogo entero · 72 tests en CI · en línea en '
+               'Render.</span>'),
+              ('NOGUM',
+               'epifaneia/nogum',
+               '2026',
+               'Un manual de más de 200 páginas en dos idiomas y su app web, hechos con IA. La IA propone y el '
+               'código comprueba: si el libro y la app dejan de decir lo mismo, la compilación se para. '
+               '<span class="n">Oro en los AI Creativity Awards 2026, categoría Responsible AI '
+               'Creativity.</span>'),
+              ('Viaje por la IA',
+               'epifaneia/tutorial',
+               '2026',
+               'Curso online gratuito de IA en el trabajo para cinco roles, de Management a IT: del chat a la '
+               'herramienta a medida, sacándole partido y protegiendo los datos. En español y en inglés, '
+               'publicado en <a href="https://epifaneia.dev/tutorial/">epifaneia.dev/tutorial</a>.'),
               ('Asimétrica',
                'epifaneia/asimetrica',
                '2026',
-               'App Android para pensar en voz alta paseando: hablas por un auricular con cable, un modelo '
-               'fuerte se toma su tiempo y contesta al oído; el móvil no sale del bolsillo. Un modelo por '
-               'etapa, tu obra como canon y nada se pierde si falla la red. <span class="n">Frente a CrewAI '
-               'en la misma tarea: 9/10 con 10 llamadas al modelo, contra 6/10 con 96.</span>')],
- 'mas': 'Once repositorios públicos en <a href="https://github.com/epifaneia">github.com/epifaneia</a>; '
-        'también reqif-extractor, toolkit, Mildew y NOGUM.',
+               'App Android para pensar en voz alta paseando: hablas y un modelo te contesta al oído. Un modelo '
+               'por etapa, y nada se pierde si falla la red. <span class="n">Frente a CrewAI en la misma tarea: '
+               '9/10 con 10 llamadas al modelo, contra 6/10 con 96.</span>')],
  't_experience': 'Experiencia',
  'experience': [('Diseñador de soluciones de IA',
                  'marzo 2026 – actualidad',
                  'Epifaneia · Sevilla, remoto',
-                 'Diseño e implantación de pipelines de IA con cadena de custodia para industria y procesos '
-                 'regulados.'),
-                ('Encargos de conversión a ReqIF',
-                 'junio – septiembre 2026',
-                 'Para un ingeniero de un proveedor de automoción Tier 1 · remoto',
-                 'Lotes recurrentes de especificaciones de cliente a ReqIF importable en Polarion, con '
-                 '<a href="https://github.com/epifaneia/reqif-extractor">reqif-extractor</a>, procesadas en la '
-                 'nube con autorización del cliente y revisadas por él. <span class="n">Sin la política de '
-                 'identificadores, el modelo inventaba 167 de 170 · ~1/15 del coste de visión, conservando el '
-                 '98,4 % de los ítems · 12/12 documentos validados.</span>'),
+                 'Herramientas de IA propias, cuyo uso vendí a un proveedor de automoción Tier 1. Encuentran los requisitos en '
+                 'especificaciones muy largas y los entregan en ReqIF importable en Polarion, con '
+                 '<a href="https://github.com/epifaneia/reqif-extractor">reqif-extractor</a>. En uso real de '
+                 'junio a septiembre de 2026, con cada entrega revisada por su ingeniero. También escribí los '
+                 'tutoriales para su equipo. <span class="n">87 % menos de tiempo: de hacer la tarea a mano a '
+                 'revisar el resultado · sin la política de identificadores, el modelo inventaba 167 de 170 · '
+                 '~1/15 del coste de visión, conservando el 98,4 % de los ítems · 12/12 documentos '
+                 'validados.</span>'),
                 ('Gestor bilingüe',
-                 '2024 – actualidad',
+                 '2025 – actualidad',
                  'Foundever · campaña de Airbnb · Sevilla',
                  'Atención al cliente avanzada en inglés, en paralelo a Epifaneia.'),
                 ('Programador de automatizaciones y teleoperador de ventas',
@@ -255,8 +265,7 @@ ES = {'lang': 'es',
  'education': [('Diploma in Full Stack Software Development',
                 'enero 2023 – abril 2024',
                 'Code Institute · crédito universitario (University of the West of Scotland)',
-                'Cinco proyectos de portfolio, entre ellos una biblioteca en Django (Neuralib) y una red '
-                'convolucional que clasifica imágenes (Mildew).'),
+                'Cinco proyectos, entre ellos una biblioteca en Django y una red convolucional (Mildew).'),
                ('Estudios de Filosofía y de Física (varios cursos)', 'Universidad de Sevilla', '', '')]}
 
 EN = {'lang': 'en',
@@ -267,15 +276,15 @@ EN = {'lang': 'en',
              ('mail', 'danielmartin@epifaneia.dev'),
              ('globe', '<a href="https://epifaneia.dev">epifaneia.dev</a>'),
              ('github', '<a href="https://github.com/epifaneia">github.com/epifaneia</a>'),
-             ('linkedin', '<a href="https://www.linkedin.com/in/epifaneia/">linkedin.com/in/epifaneia</a>'),
-             ('youtube', '<a href="https://www.youtube.com/@epifaneiadev">youtube.com/@epifaneiadev</a>')],
+             ('linkedin', '<a href="https://www.linkedin.com/in/epifaneia/">linkedin.com/in/epifaneia</a>')] + _YT,
  'avail': 'Available immediately',
  't_langs': 'Languages',
  'langs': [('Spanish', 'native'), ('English', 'C1 · six years working in English')],
  't_skills': 'Skills',
  'skills': [('Applied AI',
              'LLM pipelines with structured output, dynamic enums and deterministic verification. Local '
-             'models (Ollama, Qwen 7B/14B) and cloud (Gemini) under one contract. BM25 retrieval. '
+             'models (Ollama, Qwen 7B/14B) and cloud models under one contract. Document search '
+             '(RAG): embeddings, pgvector and BM25. '
              'Calibration and measurement against ground truth.'),
             ('Machine learning and data',
              'Convolutional networks with TensorFlow/Keras: data preparation and class balancing, '
@@ -296,8 +305,7 @@ EN = {'lang': 'en',
             'pipelines that run on real data, with measured numbers, written limitations and public code. I '
             'work from one formula: every process has five steps and only the fourth is a place for a model; '
             'the other four are code. Above all, it tells whether AI is needed at all: if a rule can do that '
-            'step, there is no model, and the result is cheaper and auditable. I have worked with a Tier 1 '
-            'automotive supplier, where regulation rules and a silent error is expensive.',
+            'step, there is no model, and the result is cheaper and auditable.',
  't_projects': 'Public projects',
  'projects': [('CTSM',
                'epifaneia/ctsm',
@@ -311,42 +319,47 @@ EN = {'lang': 'en',
                'epifaneia/ordena',
                '2026',
                'Orders as they really arrive (a half-written email, a WhatsApp voice note) go into Business '
-               'Central as unposted sales orders. A local model only interprets the message; customer, items '
-               'and dates are resolved by code against the ERP master data, doubts are flagged and a person '
-               'validates. <span class="n">End to end against Business Central (CRONUS demo data) · no '
-               'duplicates on reprocessing.</span>'),
+               'Central as unposted orders. A local model interprets the message; code resolves customer, items '
+               'and dates, flags doubts, and a person validates. <span class="n">Tested end to end with demo '
+               'data · no duplicates on reprocessing.</span>'),
               ('Neuralib',
                'epifaneia/neuralib',
                '2023 · 2026',
-               'My bootcamp Django library, rescued: 300 public-domain books and a librarian that reads the '
-               'whole catalogue in one call and only recommends from it, quoting the line of the summary that '
-               'backs it; code checks the quote exists. Live on Render. <span class="n">Expected book in 48 of '
-               '50 questions · 72 tests in CI.</span>'),
+               'My bootcamp Django library, rescued: 300 books and an AI librarian that only recommends from '
+               'them; code checks its quotes. I built a search by meaning (RAG, with pgvector) and compared it '
+               'with giving the model the whole catalogue: I chose the second, one call instead of three. '
+               '<span class="n">50/50 with RAG, 48/50 with the whole catalogue · 72 tests in CI · live on Render.</span>'),
+              ('NOGUM',
+               'epifaneia/nogum',
+               '2026',
+               'A manual of more than 200 pages in two languages and its web app, made with AI. AI proposes and '
+               'code checks: if the book and the app stop saying the same thing, the build stops. '
+               '<span class="n">Gold at the AI Creativity Awards 2026, Responsible AI Creativity.</span>'),
+              ('Viaje por la IA',
+               'epifaneia/tutorial',
+               '2026',
+               'Free online course on AI at work for five roles, from Management to IT: from the chat to the '
+               'custom tool, getting value and protecting data. In Spanish and English, live at '
+               '<a href="https://epifaneia.dev/tutorial/">epifaneia.dev/tutorial</a>.'),
               ('Asimétrica',
                'epifaneia/asimetrica',
                '2026',
-               'An Android app for thinking out loud on a walk: you talk through a wired headset, a strong '
-               'model takes its time and answers in your ear; the phone stays in your pocket. One model per '
-               'stage, your own work as canon, nothing lost when the network fails. <span class="n">Against '
-               'CrewAI on the same task: 9/10 with 10 model calls, versus 6/10 with 96.</span>')],
- 'mas': 'Eleven public repositories at <a href="https://github.com/epifaneia">github.com/epifaneia</a>: '
-        'besides these, reqif-extractor, toolkit, feasibility-study, askhub, Mildew, NOGUM and this CV.',
+               'An Android app for thinking out loud on a walk: you talk and a model answers in your ear. One '
+               'model per stage, nothing lost when the network fails. <span class="n">Against CrewAI on the '
+               'same task: 9/10 with 10 model calls, versus 6/10 with 96.</span>')],
  't_experience': 'Experience',
  'experience': [('AI Solutions Designer',
                  'March 2026 – present',
                  'Epifaneia · Seville, remote',
-                 'Design and delivery of AI pipelines with a chain of custody for industry and regulated '
-                 'processes: the projects above.'),
-                ('Recurring ReqIF conversion engagements',
-                 'June – September 2026',
-                 'For an engineer at a Tier 1 automotive supplier · remote',
-                 'Batches of customer specifications converted into Polarion-ready ReqIF with '
-                 '<a href="https://github.com/epifaneia/reqif-extractor">reqif-extractor</a>, processed in the '
-                 'cloud with the client’s authorisation and reviewed by him. <span class="n">Without the '
-                 'identifier policy, the model invented 167 of 170 · ~1/15 of the vision cost, keeping 98.4% of '
-                 'items · 12/12 documents validated.</span>'),
+                 'My own AI tools, whose use I sold to a Tier 1 automotive supplier. They find the requirements in very long '
+                 'specifications and deliver them in Polarion-ready ReqIF, with '
+                 '<a href="https://github.com/epifaneia/reqif-extractor">reqif-extractor</a>. In real use from '
+                 'June to September 2026, with every delivery reviewed by their engineer. I also wrote the '
+                 'tutorials for the team. <span class="n">87% less time: from doing the task by hand to '
+                 'reviewing the result · without the identifier policy, the model invented 167 of 170 · ~1/15 '
+                 'of the vision cost, keeping 98.4% of items · 12/12 documents validated.</span>'),
                 ('Bilingual account specialist',
-                 '2024 – present',
+                 '2025 – present',
                  'Foundever · Airbnb programme · Seville',
                  'Advanced customer support in English, in parallel with Epifaneia.'),
                 ('Automation programmer and telesales agent',
@@ -363,9 +376,7 @@ EN = {'lang': 'en',
  'education': [('Diploma in Full Stack Software Development',
                 'January 2023 – April 2024',
                 'Code Institute · university credit-rated (University of the West of Scotland)',
-                'Five portfolio projects: an accessible website (HTML, CSS), a JavaScript game, a Python '
-                'game on the Google Sheets API, a Django library with authentication and reviews (Neuralib) '
-                'and a convolutional network that classifies images (Mildew).'),
+                'Five projects, among them a Django library and a convolutional network (Mildew).'),
                ('Studies in Philosophy and in Physics (several years)', 'University of Seville', '', '')]}
 
 def to_pdf(html_path: Path, pdf_path: Path):
